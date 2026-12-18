@@ -1,9 +1,79 @@
-This repository contains all the default color configurations, for use with
-OpenColorIO.
+This repository contains the OpenColorIO (OCIO) configurations that Natron bundles, and the
+configuration that earlier versions of Natron used by default. Visit https://opencolorio.org for
+information on OpenColorIO.
 
-Visit opencolorio.org for additional information.
+Configurations bundled with Natron
+----------------------------------
 
-Other sources for OpenColorIO Configs (including ACES and SPI configs):
+- natron: the default configuration. Its reference is scene-linear Rec.709/sRGB (D65). It has
+  the sRGB, Rec.709, Rec.1886, Gamma 2.2 and Gamma 2.4 encodings, Display P3, AdobeRGB, Cineon
+  and Josh Pines log, the common camera log encodings (ARRI LogC3 and LogC4, Sony S-Log3,
+  Panasonic V-Log, RED Log3G10, Canon Log 2 and 3, Blackmagic Film Generation 5), as a curve alone
+  or with the camera gamut, ACES2065-1, and raw data. Its displays are sRGB, Rec.1886 Rec.709 and
+  Display P3, each with a Standard and a Raw view. It has the standard roles (scene_linear,
+  reference, data, default, color_picking, matte_paint, texture_paint, compositing_log,
+  color_timing, aces_interchange), and no looks or view transforms. The colour spaces, displays
+  and views of earlier versions of this configuration keep their names and values. It needs
+  OpenColorIO 2.0 or newer.
+- nuke-default: the nuke-default configuration of the original OpenColorIO configurations, with
+  the ARRI LogC4, Blackmagic Film Generation 5 and ACES2065-1 colour spaces and the
+  aces_interchange role added. tools/gen_camera_luts.py generates its ARRI LogC4 and
+  Blackmagic Film Generation 5 look-up tables.
+
+Each of these folders holds only its config.ocio and the look-up tables that it reads. Natron
+2.5's natron folder also had luts/rec709_to_linear.spi1d and a copy of the film-response curves
+of the film looks (luts/film_response). A project made with that configuration whose node reads
+one of these files by its path, as [OCIO]/luts/rec709_to_linear.spi1d or
+[OCIO]/luts/film_response/<file>, can be repaired in either of two ways:
+
+- Repoint the node, one edit: replace [OCIO]/luts/rec709_to_linear.spi1d by
+  [OCIO]/luts/rec2020_to_linear.spi1d, an identical file, and [OCIO]/luts/film_response/<file> by
+  the full path of blender/luts/film_response/<file> in the unzipped blender archive below, which
+  has the same files under the same names. Keep the natron configuration: 15 of the 16 colour
+  spaces of Natron 2.5's natron configuration don't exist in blender.
+- Use Natron 2.5.0's configurations: download
+  https://github.com/NatronGitHub/OpenColorIO-Configs/archive/refs/tags/Natron-v2.5.tar.gz (the
+  tag that Natron 2.5.0 was built with), extract it, and set the OpenColorIO configuration ("Custom
+  config" in the Preferences, or the OCIO environment variable) to
+  OpenColorIO-Configs-Natron-v2.5/natron/config.ocio in the extracted folder.
+
+Blender's configuration and the looks
+-------------------------------------
+
+The blender folder is Blender 2.79's configuration, with Filmic, the film-response looks and
+camera log colour spaces. Natron 2.5 bundled it and used it by default (earlier versions had
+earlier forms of it); Natron 2.6 no longer bundles it, and projects made with it need it to
+render as before. It is published as a release asset of this repository,
+OpenColorIO-Configs-blender-<tag>.zip
+(https://github.com/NatronGitHub/OpenColorIO-Configs/releases). To use it, unzip the archive,
+then either choose "Custom config" in the Color Management page of Natron's Preferences and set
+the custom configuration file to blender/config.ocio, or set the OCIO environment variable to
+that file before starting Natron. The README in the archive gives its origin and licence.
+tools/make-release-assets.sh builds the archive.
+
+The blender-cycles folder is an older Blender configuration; Natron does not bundle it.
+
+ACES
+----
+
+Natron bundles no ACES configuration, because OpenColorIO 2.6, which Natron 2.6 uses, has the
+official ACES configurations built in. The names below need OpenColorIO 2.6 or newer. Set the
+custom configuration in Natron's preferences, or the OCIO environment variable, to a versioned
+built-in configuration, for example:
+
+- ocio://cg-config-v5.0.0_aces-v2.1_ocio-v2.6 (the ACES 2.1 CG configuration)
+- ocio://studio-config-v5.0.0_aces-v2.1_ocio-v2.6 (the ACES 2.1 Studio configuration, which adds
+  the camera colour spaces)
+
+Prefer these versioned names to ocio://default, ocio://cg-config-latest and
+ocio://studio-config-latest: those name a newer configuration when OpenColorIO is upgraded, so a
+project would change meaning. The natron and nuke-default configurations have the
+aces_interchange role, so OpenColorIO can convert between them and the ACES configurations.
+
+Other sources for OpenColorIO configurations
+--------------------------------------------
+
+- https://github.com/AcademySoftwareFoundation/OpenColorIO-Config-ACES
 - https://github.com/imageworks/OpenColorIO-Configs
 - https://github.com/hpd/OpenColorIO-Configs
 - https://github.com/colour-science/OpenColorIO-Configs
