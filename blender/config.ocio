@@ -85,6 +85,7 @@ active_views: [Default, Filmic, RRT, Film, Raw, Log, False Color]
 colorspaces:
   - !<ColorSpace>
     name: Linear
+    aliases: [Linear Rec.709 (sRGB), lin_rec709_scene, lin_rec709, lin_srgb, Linear Rec.709]
     family: linear
     equalitygroup:
     bitdepth: 32f
@@ -137,6 +138,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: ACES2065-1
+    aliases: [aces2065_1, lin_ap0_scene, ACES - ACES2065-1]
     family: linear
     equalitygroup: ""
     bitdepth: 32f
