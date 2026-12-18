@@ -252,4 +252,4 @@ colorspaces:
         # adapted from ICC D50 to D65 via Bradford. The chromaticities used for
         # the conversion are D65 { 0.31270,  0.32900} and D50 { 0.34567, 0.35850 }.
         - !<MatrixTransform> {matrix: [0.523955, 0.238698, 0.187803, 0.0, 0.248265, 0.687397, 0.0643383, 0.0, 0.00146883, 0.0485956, 1.03899, 0.0, 0.0, 0.0, 0.0, 1.0], direction: inverse}
-        - !<ColorSpaceTransform> {src: Linear, dst: sRGB EOTF}
+        - !<ColorSpaceTransform> {src: Utility - Linear Color, dst: sRGB Curve}
