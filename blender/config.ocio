@@ -26,6 +26,7 @@ file_rules:
   - !<Rule> {name: Default, colorspace: Raw}
 
 roles:
+  aces_interchange: ACES2065-1
   reference: Linear
 
   # Internal scene linear space
@@ -133,6 +134,21 @@ colorspaces:
     allocation: lg2
     allocationvars: [-8.5, 5]
     to_reference: !<FileTransform> {src: rec709_to_aces.spimtx, interpolation: linear, direction: inverse}
+
+  - !<ColorSpace>
+    name: ACES2065-1
+    family: linear
+    equalitygroup: ""
+    bitdepth: 32f
+    description: |
+      ACES2065-1 (SMPTE ST 2065-1): linear, AP0 primaries, ACES white point. The matrix to the
+      reference (linear Rec.709 primaries, D65) is the Bradford-adapted one of the official ACES
+      configs, so that the aces_interchange role connects this config to them.
+      "Linear ACES", kept unchanged for existing projects, uses another matrix: its values differ by up to 1 %.
+    isdata: false
+    allocation: lg2
+    allocationvars: [-8.5, 5]
+    to_reference: !<MatrixTransform> {matrix: [2.52168618674388, -1.13413098823972, -0.387555198504164, 0, -0.276479914229922, 1.37271908766826, -0.096239173438334, 0, -0.0153780649660342, -0.152975335867399, 1.16835340083343, 0, 0, 0, 0, 1]}
 
   - !<ColorSpace>
     name: rrt_srgb
