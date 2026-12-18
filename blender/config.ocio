@@ -9,7 +9,7 @@
 #
 # See ocio-license.txt for details.
 
-ocio_profile_version: 1
+ocio_profile_version: 2
 
 search_path: "luts:filmic"
 strictparsing: true
@@ -18,6 +18,12 @@ luma: [0.2126, 0.7152, 0.0722]
 description: The default blender configuration, with a few more camera LUTs.
 # based on commit 34389999b2da52786ffa39fc5cf018b817ca5e1d in blender.git
 # https://git.blender.org/gitweb/gitweb.cgi/blender.git/commit/34389999b2da52786ffa39fc5cf018b817ca5e1d
+
+# The file rules that OpenColorIO derives from a version 1 config: a colour space name found in the
+# file path, else the default colour space.
+file_rules:
+  - !<Rule> {name: ColorSpaceNamePathSearch}
+  - !<Rule> {name: Default, colorspace: Raw}
 
 roles:
   reference: Linear

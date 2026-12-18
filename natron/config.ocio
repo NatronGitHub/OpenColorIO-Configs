@@ -1,10 +1,16 @@
-ocio_profile_version: 1
+ocio_profile_version: 2
 
 search_path: luts
 strictparsing: true
 luma: [0.2126, 0.7152, 0.0722]
 
 description: Default Natron OCIO Configuration
+
+# The file rules that OpenColorIO derives from a version 1 config: a colour space name found in the
+# file path, else the default colour space.
+file_rules:
+  - !<Rule> {name: ColorSpaceNamePathSearch}
+  - !<Rule> {name: Default, colorspace: Utility - Raw Data}
 
 roles:
   reference: Utility - Linear Color
