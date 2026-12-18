@@ -342,6 +342,30 @@ colorspaces:
     to_reference: !<FileTransform> {src: st2084.spi1d, interpolation: linear}
 
   - !<ColorSpace>
+    name: Blackmagic Film Generation 5
+    family: ""
+    equalitygroup: ""
+    bitdepth: 32f
+    description: |
+      Blackmagic Film Generation 5 log curve (the curve only: no gamut conversion)
+    isdata: false
+    allocation: uniform
+    allocationvars: [-0.125, 1.125]
+    to_reference: !<FileTransform> {src: blackmagicfilmgen5.spi1d, interpolation: linear}
+
+  - !<ColorSpace>
+    name: ARRILogC4
+    family: ""
+    equalitygroup: ""
+    bitdepth: 32f
+    description: |
+      ARRI LogC4 log curve (the curve only: no gamut conversion)
+    isdata: false
+    allocation: uniform
+    allocationvars: [-0.125, 1.125]
+    to_reference: !<FileTransform> {src: arrilogc4.spi1d, interpolation: linear}
+
+  - !<ColorSpace>
     name: raw
     family: ""
     equalitygroup: ""
