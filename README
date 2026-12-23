@@ -14,11 +14,19 @@ Configurations bundled with Natron
   reference, data, default, color_picking, matte_paint, texture_paint, compositing_log,
   color_timing, aces_interchange), and no looks or view transforms. The colour spaces, displays
   and views of earlier versions of this configuration keep their names and values. It needs
-  OpenColorIO 2.0 or newer.
+  OpenColorIO 2.0 or newer. It started as Troy Sobotka's natron-ocioconfig
+  (https://github.com/sobotka/natron-ocioconfig), which he donated to Natron, and it is
+  distributed, with the Natron developers' changes, under the BSD 3-Clause licence, like
+  OpenColorIO.
 - nuke-default: the nuke-default configuration of the original OpenColorIO configurations, with
   the ARRI LogC4, Blackmagic Film Generation 5 and ACES2065-1 colour spaces and the
   aces_interchange role added. tools/gen_camera_luts.py generates its ARRI LogC4 and
-  Blackmagic Film Generation 5 look-up tables.
+  Blackmagic Film Generation 5 look-up tables. It comes from Sony Pictures Imageworks'
+  OpenColorIO configurations (https://github.com/imageworks/OpenColorIO-Configs) and is
+  distributed, with the additions, under the BSD 3-Clause licence, like OpenColorIO.
+
+The LICENSE file gives the licence of these two configurations and of the tools folder. It
+does not cover the blender and blender-cycles folders (see below).
 
 Each of these folders holds only its config.ocio and the look-up tables that it reads. Natron
 2.5's natron folder also had luts/rec709_to_linear.spi1d and a copy of the film-response curves
@@ -49,9 +57,15 @@ OpenColorIO-Configs-blender-<tag>.zip
 then either choose "Custom config" in the Color Management page of Natron's Preferences and set
 the custom configuration file to blender/config.ocio, or set the OCIO environment variable to
 that file before starting Natron. The README in the archive gives its origin and licence.
-tools/make-release-assets.sh builds the archive.
+tools/make-release-assets.sh builds the archive. Its configuration file and look-up tables are
+part of Blender 2.79's source tree, which Blender distributes under the GNU General Public
+License; the configuration's header refers to blender/ocio-license.txt, a BSD-style licence of
+Sony Pictures Imageworks.
 
-The blender-cycles folder is an older Blender configuration; Natron does not bundle it.
+The blender-cycles folder is an older Blender configuration, from Troy Sobotka's
+blender-ocioconfig (https://github.com/sobotka/blender-ocioconfig) with Lukas Stockner's changes
+from his colour-management branch of Blender; it states no licence of its own, and Natron does
+not bundle it.
 
 ACES
 ----
