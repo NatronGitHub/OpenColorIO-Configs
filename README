@@ -36,8 +36,9 @@ Configurations bundled with Natron
   nuke-default's AlexaV3LogC, SLog3 and Log3G10 are look-up tables that clamp encoded values to
   -0.125 to 1.125, where natron's curves continue: from -0.25 to 1.25, they differ by up to 2.6
   encoded to linear (relative, at 1.25) and 0.12 linear to encoded. Encoded values from 0 to 1,
-  as in every integer file, and the linear values that they encode are not affected. Gamma1.8,
-  Gamma2.6, Panalog, REDLog, ViperLog, PLogLin, SLog, SLog1, SLog2, CLog, Log3G12,
+  as in every integer file, and the linear values that they encode are not affected. natron
+  also has linear, raw and ACES2065-1, under these names or as aliases, with the same transforms.
+  Gamma1.8, Gamma2.6, Panalog, REDLog, ViperLog, PLogLin, SLog, SLog1, SLog2, CLog, Log3G12,
   HybridLogGamma, Protune and st2084 have no equivalent in natron.
 
 The LICENSE file gives the licence of these two configurations and of the tools folder. It
@@ -77,8 +78,11 @@ sRGB (at 4.875, linear 40.5 in blender, 1 in natron), 0.21 for nuke_rec709 and 0
 (relative above 1). blender's AlexaV3LogC and SLog3 are look-up tables that clamp encoded values
 to -0.125 to 1.125, where natron's curves continue: from -0.25 to 1.25, they differ by up to 2.2
 encoded to linear (relative, at 1.25) and 0.12 linear to encoded. Encoded values from 0 to 1, as
-in every integer file, and the linear values that they encode are not affected. The other
-blender colour spaces, and its displays, views and looks, have no equivalent in natron.
+in every integer file, and the linear values that they encode are not affected. natron also has
+blender's Linear, Raw, Non-Color, ACES2065-1 and V-Log - V-Gamut, under these names or as
+aliases, with the same transforms. The other blender colour spaces, and its displays, views and
+looks, have no equivalent in natron. Linear ACES, the ACES colour space of Natron 2.5's blender,
+uses another matrix than ACES2065-1 and has no equivalent either.
 
 The blender configuration is published as a release asset of this repository,
 OpenColorIO-Configs-blender-<tag>.zip
