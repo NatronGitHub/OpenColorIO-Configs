@@ -14,11 +14,34 @@ Configurations bundled with Natron
   reference, data, default, color_picking, matte_paint, texture_paint, compositing_log,
   color_timing, aces_interchange), and no looks or view transforms. The colour spaces, displays
   and views of earlier versions of this configuration keep their names and values. It needs
-  OpenColorIO 2.0 or newer.
+  OpenColorIO 2.0 or newer. It started as Troy Sobotka's natron-ocioconfig
+  (https://github.com/sobotka/natron-ocioconfig), which he donated to Natron, and it is
+  distributed, with the Natron developers' changes, under the BSD 3-Clause licence, like
+  OpenColorIO.
 - nuke-default: the nuke-default configuration of the original OpenColorIO configurations, with
   the ARRI LogC4, Blackmagic Film Generation 5 and ACES2065-1 colour spaces and the
   aces_interchange role added. tools/gen_camera_luts.py generates its ARRI LogC4 and
-  Blackmagic Film Generation 5 look-up tables.
+  Blackmagic Film Generation 5 look-up tables. It comes from Sony Pictures Imageworks'
+  OpenColorIO configurations (https://github.com/imageworks/OpenColorIO-Configs) and is
+  distributed, with the additions, under the BSD 3-Clause licence, like OpenColorIO.
+  Its Natron 2.5 colour space names that have the same transform in natron are aliases there
+  too: sRGB and sRGBf (sRGB D65), rec709 (Rec 709 Curve), Cineon (Cineon Log Curve), Gamma2.2
+  (Gamma 2.2 Encoded Rec.709), Gamma2.4 and BT1886 (Gamma 2.4 Encoded Rec.709), AlexaV3LogC
+  (ARRI LogC3 - Curve (EI800)), SLog3 (S-Log3 - Curve) and Log3G10 (Log3G10 - Curve). They
+  match within 1.2e-4 (relative above 1) in both directions, with three limits. natron's sRGB,
+  Rec 709 and Cineon curves clip encoded values to 0 to 1, where nuke-default's continue down to
+  -0.125 and up to 1.125 (4.875 for sRGBf): on that wider range, the encoded-to-linear values
+  differ by up to 0.24 for sRGB, 0.98 for sRGBf (at 4.875), 0.21 for rec709 and 0.63 for
+  Cineon. natron's Gamma 2.2 and 2.4 pass negative values through, where nuke-default's give 0.
+  nuke-default's AlexaV3LogC, SLog3 and Log3G10 are look-up tables that clamp encoded values to
+  -0.125 to 1.125, where natron's curves continue: from -0.25 to 1.25, they differ by up to 2.6
+  encoded to linear (relative, at 1.25) and 0.12 linear to encoded. Encoded values from 0 to 1,
+  as in every integer file, and the linear values that they encode are not affected. Gamma1.8,
+  Gamma2.6, Panalog, REDLog, ViperLog, PLogLin, SLog, SLog1, SLog2, CLog, Log3G12,
+  HybridLogGamma, Protune and st2084 have no equivalent in natron.
+
+The LICENSE file gives the licence of these two configurations and of the tools folder. It
+does not cover the blender and blender-cycles folders (see below).
 
 Each of these folders holds only its config.ocio and the look-up tables that it reads. Natron
 2.5's natron folder also had luts/rec709_to_linear.spi1d and a copy of the film-response curves
@@ -43,15 +66,35 @@ Blender's configuration and the looks
 The blender folder is Blender 2.79's configuration, with Filmic, the film-response looks and
 camera log colour spaces. Natron 2.5 bundled it and used it by default (earlier versions had
 earlier forms of it); Natron 2.6 no longer bundles it, and projects made with it need it to
-render as before. It is published as a release asset of this repository,
+render as before. The natron configuration has six of its colour space names as aliases of the
+colour spaces with the same transform, so that the nodes that use them render the same with
+natron: sRGB (sRGB D65), nuke_rec709 (Rec 709 Curve), Cineon (Cineon Log Curve), V-Log (V-Log
+Curve), AlexaV3LogC (ARRI LogC3 - Curve (EI800)) and SLog3 (S-Log3 - Curve). They match within
+1.2e-4 (relative above 1) in both directions, with two limits. natron's sRGB, Rec 709 and Cineon
+curves clip encoded values to 0 to 1, where blender's continue down to -0.125 and up to 1.125
+(4.875 for sRGB): on that wider range, the encoded-to-linear values differ by up to 0.98 for
+sRGB (at 4.875, linear 40.5 in blender, 1 in natron), 0.21 for nuke_rec709 and 0.63 for Cineon
+(relative above 1). blender's AlexaV3LogC and SLog3 are look-up tables that clamp encoded values
+to -0.125 to 1.125, where natron's curves continue: from -0.25 to 1.25, they differ by up to 2.2
+encoded to linear (relative, at 1.25) and 0.12 linear to encoded. Encoded values from 0 to 1, as
+in every integer file, and the linear values that they encode are not affected. The other
+blender colour spaces, and its displays, views and looks, have no equivalent in natron.
+
+The blender configuration is published as a release asset of this repository,
 OpenColorIO-Configs-blender-<tag>.zip
 (https://github.com/NatronGitHub/OpenColorIO-Configs/releases). To use it, unzip the archive,
 then either choose "Custom config" in the Color Management page of Natron's Preferences and set
 the custom configuration file to blender/config.ocio, or set the OCIO environment variable to
 that file before starting Natron. The README in the archive gives its origin and licence.
-tools/make-release-assets.sh builds the archive.
+tools/make-release-assets.sh builds the archive. Its configuration file and look-up tables are
+part of Blender 2.79's source tree, which Blender distributes under the GNU General Public
+License; the configuration's header refers to blender/ocio-license.txt, a BSD-style licence of
+Sony Pictures Imageworks.
 
-The blender-cycles folder is an older Blender configuration; Natron does not bundle it.
+The blender-cycles folder is an older Blender configuration, from Troy Sobotka's
+blender-ocioconfig (https://github.com/sobotka/blender-ocioconfig) with Lukas Stockner's changes
+from his colour-management branch of Blender; it states no licence of its own, and Natron does
+not bundle it.
 
 ACES
 ----
