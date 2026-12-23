@@ -61,6 +61,16 @@ active_views: [Standard, Raw, sRGB D65 View, Apple iMac P3 (2015)]
 
 colorspaces:
 
+# Aliases sRGB, nuke_rec709, Cineon, V-Log, AlexaV3LogC and SLog3 (blender), and sRGB, sRGBf, rec709,
+# Cineon, Gamma2.2, Gamma2.4, BT1886, AlexaV3LogC, SLog3 and Log3G10 (nuke-default): the colour space
+# names of the configurations that Natron 2.5 bundled, given to the colour space of this
+# configuration that has the same transform (within 1.2e-4, relative above 1), so that the nodes of
+# Natron 2.5 projects that use them render the same. sRGB Curve, Rec 709 Curve and Cineon Log Curve
+# clip encoded values to [0, 1], where those configurations' curves continue; the Gamma Encoded
+# spaces pass negatives through, where nuke-default's give 0; the camera log curves continue beyond
+# encoded [-0.125, 1.125], where those configurations' look-up tables clamp. The other names of those
+# configurations have no equivalent here and get no alias.
+
 # Utilities - Utility definitions
 
   - !<ColorSpace>
@@ -122,6 +132,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: Cineon Log Curve
+    aliases: [Cineon]
     family: Curves
     equalitygroup:
     bitdepth: 32f
@@ -161,6 +172,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: Rec 709 Curve
+    aliases: [nuke_rec709, rec709]
     family: Curves
     equalitygroup:
     bitdepth: 32f
@@ -173,6 +185,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: V-Log Curve
+    aliases: [V-Log]
     family: input
     equalitygroup: ""
     bitdepth: 32f
@@ -214,6 +227,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: sRGB D65
+    aliases: [sRGB, sRGBf]
     family: Spaces
     equalitygroup:
     bitdepth: 32f
@@ -310,7 +324,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: Gamma 2.2 Encoded Rec.709
-    aliases: [g22_encoded_rec709, g22_rec709, Utility - Gamma 2.2 - Rec.709 - Texture, Gamma 2.2 Rec.709 - Texture, g22_rec709_tx, g22_rec709_scene]
+    aliases: [g22_encoded_rec709, g22_rec709, Utility - Gamma 2.2 - Rec.709 - Texture, Gamma 2.2 Rec.709 - Texture, g22_rec709_tx, g22_rec709_scene, Gamma2.2]
     family: Curves
     equalitygroup: ""
     bitdepth: 32f
@@ -323,7 +337,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: Gamma 2.4 Encoded Rec.709
-    aliases: [g24_encoded_rec709, g24_rec709, rec709_display, Utility - Rec.709 - Display, Gamma 2.4 Rec.709 - Texture, g24_rec709_tx, ocio:g24_rec709_scene, g24_rec709_scene]
+    aliases: [g24_encoded_rec709, g24_rec709, rec709_display, Utility - Rec.709 - Display, Gamma 2.4 Rec.709 - Texture, g24_rec709_tx, ocio:g24_rec709_scene, g24_rec709_scene, Gamma2.4, BT1886]
     family: Curves
     equalitygroup: ""
     bitdepth: 32f
@@ -510,7 +524,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: ARRI LogC3 - Curve (EI800)
-    aliases: [arri_logc3_crv_ei800, crv_logc3ei800]
+    aliases: [arri_logc3_crv_ei800, crv_logc3ei800, AlexaV3LogC]
     family: Curves
     equalitygroup: ""
     bitdepth: 32f
@@ -536,7 +550,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: S-Log3 - Curve
-    aliases: [slog3_crv, crv_slog3, Input - Sony - Curve - S-Log3]
+    aliases: [slog3_crv, crv_slog3, Input - Sony - Curve - S-Log3, SLog3]
     family: Curves
     equalitygroup: ""
     bitdepth: 32f
@@ -549,7 +563,7 @@ colorspaces:
 
   - !<ColorSpace>
     name: Log3G10 - Curve
-    aliases: [log3g10_crv, crv_rl3g10, Input - RED - Curve - REDLog3G10]
+    aliases: [log3g10_crv, crv_rl3g10, Input - RED - Curve - REDLog3G10, Log3G10]
     family: Curves
     equalitygroup: ""
     bitdepth: 32f
